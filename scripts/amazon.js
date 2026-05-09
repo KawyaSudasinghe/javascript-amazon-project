@@ -1,4 +1,4 @@
-import{cart} from '../data/cart.js';
+import{cart,addToCart} from '../data/cart.js';
 import{products} from '../data/products.js';
 //cart in the {} is the variable name. and if the file path .. means out of the scripts folder and / means the inside
 //must put import on the top of the file, must use with live server for it to work
@@ -64,36 +64,25 @@ products.forEach((product)=>{
 
 document.querySelector('.js-products-grid').innerHTML = productsHTML;
 
+
+function updateCartQty(){
+    let cartqty = 0;
+
+    cart.forEach((cartItem)=>{
+        cartqty+= cartItem.quantity;
+    });
+
+    document.querySelector('.js-cart-qty').innerHTML = cartqty;
+}
+
 document.querySelectorAll('.js-add-to-cart')
     .forEach((button)=>{
         button.addEventListener('click', ()=>{
-            const productId = button.dataset.productId;
+        const productId = button.dataset.productId;
 
-            let matchingItem ;
+        addToCart(productId);
 
-            cart.forEach((item)=>{
-                if(productId===item.productId){
-                    matchingItem = item;
-                }
-            });
-
-            if(matchingItem){
-                matchingItem.quantity += 1;
-            }else{
-                cart.push({
-                productId:productId,
-                quantity: 1
-                    
-            });
-            }
-
-            let cartqty = 0;
-
-            cart.forEach((item)=>{
-                cartqty+= item.quantity;
-            });
-
-            document.querySelector('.js-cart-qty').innerHTML = cartqty;
+        updateCartQty();
 
     });
 });
