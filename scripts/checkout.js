@@ -1,6 +1,6 @@
 import {cart, removeFromCart} from '../data/cart.js';
 import {products} from '../data/products.js';
-import { formateCurrency } from './utils/money.js'; 
+import { formatCurrency } from './utils/money.js'; 
 //. means current folder
 
 let cartSummaryHTML = '';
@@ -32,7 +32,7 @@ cart.forEach((cartItem)=>{
                   ${matchingProduct.name}
                 </div>
                 <div class="product-price">
-                  $${formateCurrency(matchingProduct.priceCents)}
+                  $${formatCurrency(matchingProduct.priceCents)}
                 </div>
                 <div class="product-quantity">
                   <span>
