@@ -1,4 +1,5 @@
 import{cart} from '../data/cart.js';
+import{products} from '../data/products.js';
 //cart in the {} is the variable name. and if the file path .. means out of the scripts folder and / means the inside
 //must put import on the top of the file, must use with live server for it to work
 
