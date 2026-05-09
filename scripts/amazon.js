@@ -1,5 +1,6 @@
 import{cart,addToCart} from '../data/cart.js';
 import{products} from '../data/products.js';
+import { formateCurrency } from './utils/money.js';
 //cart in the {} is the variable name. and if the file path .. means out of the scripts folder and / means the inside
 //must put import on the top of the file, must use with live server for it to work
 
@@ -26,7 +27,7 @@ products.forEach((product)=>{
           </div>
 
           <div class="product-price">
-            $${(product.priceCents/100).toFixed(2)}
+            $${formateCurrency(matchingProduct.priceCents)}
           </div>
 
           <div class="product-quantity-container">
