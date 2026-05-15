@@ -3,12 +3,9 @@ import {products, getProduct} from '../../data/products.js';
 import { formatCurrency } from '../utils/money.js';
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js'; 
 import {deliveryOptions, getDeliveryOption} from '../../data/deliveryOptions.js';
+import { renderPaymentSummary } from './paymentSummary.js';
 //. means current folder
 
-const today = dayjs();
-const delDate = today.add(7, 'days');
-delDate.format('dddd, MMMM D');
-console.log(delDate);
 
 export function renderOrderSummary(){
 
@@ -121,6 +118,8 @@ export function renderOrderSummary(){
           );
 
           container.remove();
+
+          renderPaymentSummary();
       });
   });
 
@@ -130,6 +129,7 @@ export function renderOrderSummary(){
       const deliveryOptionId = element.dataset.deliveryOptionId;
       updatedeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
+      renderPaymentSummary();
     });
   });
 
