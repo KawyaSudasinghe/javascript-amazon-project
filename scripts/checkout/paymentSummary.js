@@ -11,7 +11,6 @@ export function renderPaymentSummary(){
         producPriceCents += product.priceCents * cartItem.quantity;
         const deliveryOption = getDeliveryOption(cartItem.deliveryOptionId);
         shippingcostCents += deliveryOption.priceCents;
-        console.log(deliveryOption.priceCents)
     });
     
     const totalBeforetax = producPriceCents + shippingcostCents;
