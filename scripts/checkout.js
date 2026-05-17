@@ -9,17 +9,25 @@ import { loadCart } from '../data/cart.js';
 
 //async makes a function returns a promise
 async function loadPage(){
-    //await lets us write asynchronous code likenormal code
-    //await can only use with promises inside an async function
-    //can use with promiseALL
-    await loadProductsFetch();
+    try{
+        //throw 'erorr1';
 
-    const value = await new Promise((resolve)=>{
-        loadCart(()=>{
-            resolve('value3');
+        //await lets us write asynchronous code likenormal code
+        //await can only use with promises inside an async function
+        //can use with promiseALL
+        await loadProductsFetch();
+
+        const value = await new Promise((resolve, reject)=>{
+            //throw 'erorr2';
+            loadCart(()=>{
+                //reject('error3');
+                resolve('value3');
+            });
         });
-    });
-
+    }catch(error){
+        console.log('Unexpected erorr. Please try again later.');
+    }
+    
     renderOrderSummary();
     renderPaymentSummary(); 
 
