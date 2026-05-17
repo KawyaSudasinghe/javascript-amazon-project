@@ -7,6 +7,26 @@ import { loadCart } from '../data/cart.js';
 //import '../data/cart-class.js'
 //import '../data/back-end-practice.js'
 
+//async makes a function returns a promise
+async function loadPage(){
+    //await lets us write asynchronous code likenormal code
+    //await can only use with promises inside an async function
+    //can use with promiseALL
+    await loadProductsFetch();
+
+    const value = await new Promise((resolve)=>{
+        loadCart(()=>{
+            resolve('value3');
+        });
+    });
+
+    renderOrderSummary();
+    renderPaymentSummary(); 
+
+}
+loadPage();
+
+/*
 //array of promises
 //these promisses runs at the same time
 Promise.all([
@@ -24,6 +44,7 @@ Promise.all([
     renderOrderSummary();
     renderPaymentSummary();   
 });
+*/
 
 /*
 //promise runs the inner function immediately
