@@ -1,6 +1,6 @@
 import{renderOrderSummary} from './checkout/orderSummary.js';
 import { renderPaymentSummary } from './checkout/paymentSummary.js';
-import { loadProducts } from '../data/products.js';
+import { loadProducts, loadProductsFetch } from '../data/products.js';
 import { loadCart } from '../data/cart.js';
 //runs all the code inside the file
 //import '../data/cart-oop.js';
@@ -10,12 +10,7 @@ import { loadCart } from '../data/cart.js';
 //array of promises
 //these promisses runs at the same time
 Promise.all([
-    new Promise((resolve)=>{
-    loadProducts(()=>{
-        //resolve made the code to wait untill loadProducts() finishes to run this code
-        resolve('value1');
-    });
-    }),
+    loadProductsFetch(),
 
     new Promise((resolve)=>{
         loadCart(()=>{
